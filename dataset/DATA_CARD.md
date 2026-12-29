@@ -1,7 +1,8 @@
 # Data Card: Sri Lanka Weekly Dengue Surveillance & Climate Dataset (2006–2026)
 
 **File:** [`sri_lanka_dengue_climate_2006_2026.csv`](./sri_lanka_dengue_climate_2006_2026.csv)  
-**Maintainer:** Dinith Minindu (`Paradoxrc`) — CM4371 Machine Learning & Pattern Recognition  
+**Public URL:** https://github.com/DinithEdirisinghe/sri-lanka-dengue-predictor/blob/main/dataset/sri_lanka_dengue_climate_2006_2026.csv  
+**Maintainer:** Dinith Edirisinghe (`DinithEdirisinghe`) — CM4371 Machine Learning & Pattern Recognition  
 **License:** GPL-3.0 (inherited from `denguedatahub` epidemiological records; NASA POWER weather data is Public Domain)
 
 ---

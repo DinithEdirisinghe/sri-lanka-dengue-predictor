@@ -16,10 +16,11 @@ Dengue fever is one of Sri Lanka's most pressing recurring public health challen
 
 ---
 
-## Published Dataset
+## Published Dataset & Links
 
-* **Dataset File:** [`dataset/sri_lanka_dengue_climate_2006_2026.csv`](dataset/sri_lanka_dengue_climate_2006_2026.csv)
-* **Data Card (Sources, Columns & Limitations):** [`dataset/DATA_CARD.md`](dataset/DATA_CARD.md)
+* **Public GitHub Repository:** https://github.com/DinithEdirisinghe/sri-lanka-dengue-predictor
+* **Published Dataset (CSV):** https://github.com/DinithEdirisinghe/sri-lanka-dengue-predictor/blob/main/dataset/sri_lanka_dengue_climate_2006_2026.csv
+* **Dataset Data Card:** https://github.com/DinithEdirisinghe/sri-lanka-dengue-predictor/blob/main/dataset/DATA_CARD.md
 * **Quick Stats:** `26,753` weekly records · `26` RDHS divisions · `9` provinces · `898,550` total dengue cases · `0` missing values
 
 ---
