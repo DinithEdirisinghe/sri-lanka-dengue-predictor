@@ -1,0 +1,25 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Large intermediate caches (keep final dataset/ tracked!)
+data/cache/
+*.log
+*.tmp
+
+# Secrets
+.env
+.streamlit/secrets.toml
