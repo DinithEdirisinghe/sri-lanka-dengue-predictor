@@ -17,6 +17,7 @@ Thumbs.db
 
 # Large intermediate caches (keep final dataset/ tracked!)
 data/cache/
+catboost_info/
 *.log
 *.tmp
 
