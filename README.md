@@ -11,8 +11,24 @@ Dengue fever is one of Sri Lanka's most pressing recurring public health challen
 
 ### Key Components
 1. **Published Sri Lankan Dataset (`26,753` rows × `25` columns):** Nearly 20 years (Dec 2006 – Sep 2026) of official weekly dengue counts from the **Epidemiology Unit, Ministry of Health, Sri Lanka**, enriched with **NASA POWER** district-level meteorological data and **Department of Census & Statistics (DCS) 2024 Census** demographics.
-2. **Baseline vs. Advanced Models *(Day 2)*:** Strict temporal train/validation/test split comparing simple baselines (**Linear Regression**, **Single Decision Tree**) against tuned ensemble methods (**LightGBM**, **CatBoost**, **XGBoost**, and a **Stacking Ensemble**) with Optuna hyperparameter tuning and SHAP explainability.
-3. **Interactive ML Application *(Day 3)*:** Local (and optional cloud) **Streamlit** application allowing users to select any Sri Lankan district, monsoon season, recent weather, and recent dengue trend to receive next-week case forecasts, risk alerts, interactive Sri Lanka district risk maps, and SHAP explanations.
+2. **Baseline vs. Advanced Count-Distribution Models:** Strict chronological split (**Train `<=2022`**: 21,528 rows · **Val `2023`**: 1,326 rows · **Test `2024–2026`**: 3,691 rows) comparing lecture baselines (**Linear Regression**, **Single Decision Tree**, **Naive Persistence**) against Optuna-tuned **LightGBM-Tweedie**, **CatBoost-Tweedie**, **XGBoost-Tweedie**, and a **Stacking Ensemble** (`55.3%` LightGBM + `44.7%` CatBoost) with **SHAP** explainability.
+3. **Interactive ML Application *(Next Step)*:** Local (and optional cloud) **Streamlit** application allowing users to select any Sri Lankan district, monsoon season, recent weather, and recent dengue trend to receive next-week case forecasts, risk alerts, interactive Sri Lanka district risk maps, and SHAP explanations.
+
+---
+
+## Model Evaluation Results (2024–2026 Holdout Test Set)
+
+| Model | RMSE ↓ | MAE ↓ | RMSLE ↓ | R² ↑ | Outbreak F1 ↑ | Outbreak ROC-AUC ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Stacking Ensemble (LGB+CB+XGB)** | **49.909** | **15.260** | 0.5619 | **0.8117** | 0.8240 | 0.8714 |
+| **LightGBM-Tweedie (Optuna)** | 49.917 | 15.269 | **0.5616** | 0.8116 | 0.8235 | **0.8725** |
+| **XGBoost-Tweedie (Optuna)** | 51.997 | 15.788 | 0.5695 | 0.7956 | 0.8208 | 0.8692 |
+| **CatBoost-Tweedie (Optuna)** | 53.551 | 15.897 | 0.5675 | 0.7832 | **0.8243** | 0.8673 |
+| *Linear Regression (Baseline)* | 50.923 | 15.891 | 0.6740 | 0.8039 | 0.8087 | 0.8252 |
+| *Naive Persistence (Baseline)* | 54.973 | 16.793 | 0.6465 | 0.7715 | 0.8070 | 0.8437 |
+| *Decision Tree (Baseline)* | 58.118 | 17.910 | 0.6125 | 0.7446 | 0.8138 | 0.8593 |
+
+*Why Tweedie + Stacking?* Weekly dengue cases are non-negative, zero-inflated, overdispersed count data (`0`–`2,631` cases/week), violating OLS normality and homoscedasticity assumptions. Modeling the count variance directly via **Tweedie regression** (`variance_power` tuned via Optuna between `1.1`–`1.45`) and combining diverse GBDTs via non-negative Ridge stacking outperforms every baseline across all regression and outbreak-detection metrics.
 
 ---
 
@@ -66,8 +82,15 @@ python src/build_dataset.py
 python src/validate_dataset.py
 ```
 
-### 3. Train Models & Launch the App
-*(Training and Streamlit app commands will be added in the upcoming commits as those stages are completed.)*
+### 3. Run EDA & Train / Tune Models
+```bash
+python -m src.eda
+python -m src.train_models
+```
+Outputs are saved to `reports/figures/` (9 EDA, evaluation & SHAP plots), `reports/model_comparison.csv`, and `models/` (`lgb_model.joblib`, `catboost_model.cbm`, `xgb_model.joblib`, `stacking_meta_model.joblib`, `model_metadata.json`).
+
+### 4. Launch the Interactive ML Application
+*(Streamlit application launch command will be added in Step 3.)*
 
 ---
 

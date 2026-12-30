@@ -1,0 +1,8 @@
+Model,RMSE,MAE,RMSLE,R2,Outbreak_F1,Outbreak_Precision,Outbreak_Recall,Outbreak_ROC_AUC
+Stacking Ensemble (LGB+CB+XGB),49.909,15.26,0.5619,0.8117,0.824,0.8259,0.822,0.8714
+LightGBM-Tweedie (Optuna),49.917,15.269,0.5616,0.8116,0.8235,0.8323,0.8149,0.8725
+XGBoost-Tweedie (Optuna),51.997,15.788,0.5695,0.7956,0.8208,0.822,0.8196,0.8692
+Linear Regression (Baseline),50.923,15.891,0.674,0.8039,0.8087,0.783,0.8363,0.8252
+CatBoost-Tweedie (Optuna),53.551,15.897,0.5675,0.7832,0.8243,0.8201,0.8287,0.8673
+Naive Persistence (Baseline),54.973,16.793,0.6465,0.7715,0.807,0.804,0.8101,0.8437
+Decision Tree (Baseline),58.118,17.91,0.6125,0.7446,0.8138,0.8142,0.8134,0.8593
