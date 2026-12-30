@@ -54,9 +54,11 @@ Dengue fever is one of Sri Lanka's most pressing recurring public health challen
 ├── src/
 │   ├── build_dataset.py                         # Reproducible data ingestion & enrichment pipeline
 │   └── validate_dataset.py                      # Automated data quality audit script
-├── models/                                      # Trained model artifacts (Day 2)
-├── reports/figures/                             # EDA & evaluation plots (Day 2)
-├── app/                                         # Streamlit ML application (Day 3)
+├── models/                                      # Trained Tweedie GBDTs, Stacking meta-learner & metadata
+├── reports/figures/                             # 9 EDA, evaluation & SHAP plots
+├── app/
+│   └── streamlit_app.py                         # Interactive Streamlit early-warning web application
+├── .streamlit/config.toml                       # Streamlit UI theme configuration
 ├── requirements.txt
 └── README.md
 ```
@@ -89,8 +91,14 @@ python -m src.train_models
 ```
 Outputs are saved to `reports/figures/` (9 EDA, evaluation & SHAP plots), `reports/model_comparison.csv`, and `models/` (`lgb_model.joblib`, `catboost_model.cbm`, `xgb_model.joblib`, `stacking_meta_model.joblib`, `model_metadata.json`).
 
-### 4. Launch the Interactive ML Application
-*(Streamlit application launch command will be added in Step 3.)*
+### 4. Launch the Interactive ML Application (Local Deployment)
+```bash
+streamlit run app/streamlit_app.py
+```
+Then open `http://localhost:8501` in your browser. The app includes:
+* **Tab 1 — Live District Forecast & SHAP:** Select any of the 26 Sri Lankan RDHS divisions (or 1-click realistic monsoon presets), adjust recent weekly cases and weather, and view predicted next-week cases, outbreak risk tier, live per-prediction SHAP feature drivers, and 2024–2026 historical trends.
+* **Tab 2 — Nationwide Sri Lanka Risk Map (Offline-Safe):** Interactive Plotly geo-map across all 26 RDHS divisions comparing predicted vs. actual next-week cases for any holdout week in 2024–2026.
+* **Tab 3 — Model Evaluation & Insights:** Full baseline vs. tuned complex model benchmark table and EDA/SHAP figures.
 
 ---
 
