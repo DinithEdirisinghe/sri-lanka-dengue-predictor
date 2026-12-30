@@ -1,0 +1,43 @@
+{
+  "rows": 26753,
+  "columns": 25,
+  "date_start": "2006-12-23",
+  "date_end": "2026-09-13",
+  "total_cases": 898550,
+  "peak_national_week_date": "2017-07-15",
+  "peak_national_week_cases": 10590,
+  "peak_rainfall_lag_weeks": 9,
+  "peak_rainfall_lag_corr": 0.164,
+  "top_5_districts": [
+    {
+      "district": "Colombo",
+      "climate_zone": "Wet",
+      "total_cases": 194416,
+      "mean_incidence": 7.953836734693877
+    },
+    {
+      "district": "Gampaha",
+      "climate_zone": "Wet",
+      "total_cases": 118719,
+      "mean_incidence": 4.735900874635568
+    },
+    {
+      "district": "Kandy",
+      "climate_zone": "Wet",
+      "total_cases": 73197,
+      "mean_incidence": 4.8658561710398445
+    },
+    {
+      "district": "Kalutara",
+      "climate_zone": "Wet",
+      "total_cases": 56422,
+      "mean_incidence": 4.199149659863946
+    },
+    {
+      "district": "Jaffna",
+      "climate_zone": "Dry",
+      "total_cases": 46041,
+      "mean_incidence": 7.487045675413023
+    }
+  ]
+}
